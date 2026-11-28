@@ -206,3 +206,10 @@ describe('フィードとソースのパス', () => {
     expect(xml).toContain('記事')
   })
 })
+
+test('値の無い alt は alt="" と同じく装飾画像として数えない', () => {
+  // Vue のビルドは alt="" を値の無い alt で書き出す（www.phpwebp.com のロゴで誤って「alt なし」と出ていた）
+  const p = parsePage('<html><body><img src="a.svg" alt width="1"><img src="b.png" alt=""><img src="c.png"></body></html>')
+  expect(p.images).toBe(3)
+  expect(p.imagesWithoutAlt).toBe(1)
+})
