@@ -67,7 +67,8 @@ export function parsePage(html: string): ParsedPage {
     h1Count: headings.filter((l) => l === 1).length,
     headingLevels: headings,
     images: imgs.length,
-    imagesWithoutAlt: imgs.filter((t) => !/\salt\s*=/i.test(t)).length,
+    // 値の無い `alt`（Vue のビルドが alt="" をこう書き出す）も alt="" と同じ装飾画像の指定
+    imagesWithoutAlt: imgs.filter((t) => !/\salt(\s*=|[\s/>]|$)/i.test(t)).length,
     hasDate:
       /<time[^>]+datetime=["'][^"']+["']/i.test(html) ||
       /property=["']article:(published|modified)_time["']/i.test(html) ||
